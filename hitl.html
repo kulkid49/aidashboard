@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HITL Queue - AI Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Global Navigation -->
+    <nav class="nav-sidebar" role="navigation" aria-label="Main navigation">
+        <div class="nav-header">
+            <div class="nav-logo">
+                <i class="nav-icon">🤖</i>
+                <span>AI Portal</span>
+            </div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">
+                    <i class="nav-icon">📊</i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="workbench.html" class="nav-link">
+                    <i class="nav-icon">📋</i>
+                    <span>Invoice Workbench</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="insights.html" class="nav-link">
+                    <i class="nav-icon">🔍</i>
+                    <span>Exception Insights</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a href="hitl.html" class="nav-link" aria-current="page">
+                    <i class="nav-icon">👤</i>
+                    <span>HITL Queue</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="activity.html" class="nav-link">
+                    <i class="nav-icon">⚡</i>
+                    <span>Agent Activity</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="audit.html" class="nav-link">
+                    <i class="nav-icon">📋</i>
+                    <span>Audit & Compliance</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="config.html" class="nav-link">
+                    <i class="nav-icon">⚙️</i>
+                    <span>Configuration</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Top Header Bar -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <h1 class="page-title">HITL Queue</h1>
+            </div>
+            
+            <div class="header-right">
+                <!-- Company Selector -->
+                <div class="header-control">
+                    <label for="companySelect" class="visually-hidden">Company</label>
+                    <select id="companySelect" class="form-select">
+                        <option value="company-a">Company A</option>
+                        <option value="company-b">Company B</option>
+                        <option value="company-c">Company C</option>
+                    </select>
+                </div>
+                
+                <!-- Date Range -->
+                <div class="header-control">
+                    <label for="startDate" class="visually-hidden">Start Date</label>
+                    <input type="date" id="startDate" class="form-input" value="2024-01-01">
+                </div>
+                <div class="header-control">
+                    <label for="endDate" class="visually-hidden">End Date</label>
+                    <input type="date" id="endDate" class="form-input" value="2024-12-31">
+                </div>
+                
+                <!-- User Profile -->
+                <div class="header-control user-profile">
+                    <div class="user-avatar" id="userAvatar" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                        <i class="user-icon">👤</i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-info">
+                            <strong>AP Processor</strong>
+                            <small>Logged in as Processor</small>
+                        </div>
+                        <div class="user-personas">
+                            <button class="persona-option" data-persona="processor">AP Processor</button>
+                            <button class="persona-option" data-persona="manager">AP Manager</button>
+                            <button class="persona-option" data-persona="admin">System Admin</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- HITL Queue Content -->
+        <div class="content-area">
+            <!-- Queue Summary -->
+            <section class="queue-summary-section">
+                <div class="queue-summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <h3>Total in Queue</h3>
+                            <span class="summary-icon">📋</span>
+                        </div>
+                        <div class="summary-value">23</div>
+                        <div class="summary-subtitle">Requires human review</div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <h3>High Priority</h3>
+                            <span class="summary-icon">🚨</span>
+                        </div>
+                        <div class="summary-value">5</div>
+                        <div class="summary-subtitle">SLA at risk</div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <h3>Avg Decision Time</h3>
+                            <span class="summary-icon">⏱️</span>
+                        </div>
+                        <div class="summary-value">4.2m</div>
+                        <div class="summary-subtitle">Last 24 hours</div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <h3>Acceptance Rate</h3>
+                            <span class="summary-icon">✅</span>
+                        </div>
+                        <div class="summary-value">78%</div>
+                        <div class="summary-subtitle">AI recommendations</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HITL Queue Table -->
+            <section class="hitl-queue-section">
+                <div class="queue-filters">
+                    <div class="filter-group">
+                        <label for="priorityFilter">Priority:</label>
+                        <select id="priorityFilter" class="form-select">
+                            <option value="">All</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="statusFilter">Status:</label>
+                        <select id="statusFilter" class="form-select">
+                            <option value="">All</option>
+                            <option value="pending">Pending</option>
+                            <option value="in-review">In Review</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="slaFilter">SLA Status:</label>
+                        <select id="slaFilter" class="form-select">
+                            <option value="">All</option>
+                            <option value="safe">Safe</option>
+                            <option value="at-risk">At Risk</option>
+                            <option value="breached">Breached</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table" id="hitlTable">
+                        <thead>
+                            <tr>
+                                <th>Invoice ID</th>
+                                <th>Exception Type</th>
+                                <th>AI Recommendation</th>
+                                <th>Confidence %</th>
+                                <th>Priority</th>
+                                <th>SLA Timer</th>
+                                <th>Assigned To</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hitlTableBody">
+                            <!-- Table rows will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Decision Panel -->
+            <section class="decision-panel-section" id="decisionPanel" style="display: none;">
+                <div class="decision-panel-header">
+                    <h2>HITL Decision Required</h2>
+                    <button class="btn btn-link" id="closeDecisionPanel">Close</button>
+                </div>
+                
+                <div class="decision-panel-content">
+                    <div class="decision-context">
+                        <h3>Context Information</h3>
+                        <div class="context-grid">
+                            <div class="context-item">
+                                <span class="context-label">Invoice:</span>
+                                <span class="context-value" id="contextInvoice">12345</span>
+                            </div>
+                            <div class="context-item">
+                                <span class="context-label">Vendor:</span>
+                                <span class="context-value" id="contextVendor">ABC Corporation</span>
+                            </div>
+                            <div class="context-item">
+                                <span class="context-label">Amount:</span>
+                                <span class="context-value" id="contextAmount">$1,250.00</span>
+                            </div>
+                            <div class="context-item">
+                                <span class="context-label">Exception:</span>
+                                <span class="context-value" id="contextException">Missing PO Reference</span>
+                            </div>
+                            <div class="context-item">
+                                <span class="context-label">AI Confidence:</span>
+                                <span class="context-value" id="contextConfidence">65%</span>
+                            </div>
+                            <div class="context-item">
+                                <span class="context-label">AI Recommendation:</span>
+                                <span class="context-value" id="contextRecommendation">Auto-link to PO 4500012345</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="decision-options">
+                        <h3>Decision Options</h3>
+                        <div class="decision-buttons">
+                            <button class="btn btn-success decision-btn" id="acceptBtn">
+                                <span class="btn-icon">✅</span>
+                                Accept AI Recommendation
+                            </button>
+                            <button class="btn btn-warning decision-btn" id="modifyBtn">
+                                <span class="btn-icon">✏️</span>
+                                Modify Recommendation
+                            </button>
+                            <button class="btn btn-danger decision-btn" id="rejectBtn">
+                                <span class="btn-icon">❌</span>
+                                Reject & Escalate
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="decision-form" id="decisionForm" style="display: none;">
+                        <h3>Provide Details</h3>
+                        <form id="hitlDecisionForm">
+                            <div class="form-group">
+                                <label for="decisionReason">Decision Reason:</label>
+                                <textarea id="decisionReason" class="form-input" rows="3" placeholder="Explain your decision..."></textarea>
+                            </div>
+                            
+                            <div class="form-group" id="modificationGroup" style="display: none;">
+                                <label for="modificationDetails">Modification Details:</label>
+                                <textarea id="modificationDetails" class="form-input" rows="3" placeholder="Describe the changes..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="learningTag">Learning Tag:</label>
+                                <select id="learningTag" class="form-select">
+                                    <option value="">Select a tag</option>
+                                    <option value="model-error">Model Error</option>
+                                    <option value="new-pattern">New Pattern</option>
+                                    <option value="business-rule">Business Rule</option>
+                                    <option value="edge-case">Edge Case</option>
+                                    <option value="data-quality">Data Quality</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Submit Decision</button>
+                                <button type="button" class="btn btn-secondary" id="cancelDecision">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="scripts.js"></script>
+    <script>
+        // HITL Queue functionality
+        class HITLQueue {
+            constructor() {
+                this.queueItems = this.generateMockData();
+                this.selectedItem = null;
+                this.decisionType = null;
+                
+                this.initializeEventListeners();
+                this.renderQueue();
+                this.startSLATimers();
+            }
+            
+            generateMockData() {
+                const exceptionTypes = ['Missing PO', 'Price Difference', 'Quantity Mismatch', 'Vendor Issues'];
+                const priorities = ['high', 'medium', 'low'];
+                const statuses = ['pending', 'in-review', 'resolved'];
+                const slaStatuses = ['safe', 'at-risk', 'breached'];
+                
+                return Array.from({ length: 23 }, (_, i) => {
+                    const priority = priorities[Math.floor(Math.random() * priorities.length)];
+                    const slaStatus = priority === 'high' ? 'at-risk' : slaStatuses[Math.floor(Math.random() * slaStatuses.length)];
+                    const slaTime = priority === 'high' ? Math.floor(Math.random() * 120) + 30 : 
+                                   priority === 'medium' ? Math.floor(Math.random() * 240) + 120 : 
+                                   Math.floor(Math.random() * 480) + 240;
+                    
+                    return {
+                        id: `HITL${String(i + 1).padStart(4, '0')}`,
+                        invoiceId: `1234${i + 1}`,
+                        exceptionType: exceptionTypes[Math.floor(Math.random() * exceptionTypes.length)],
+                        aiRecommendation: this.generateAIRecommendation(),
+                        confidence: Math.floor(Math.random() * 40) + 40,
+                        priority: priority,
+                        slaTimer: slaTime,
+                        slaStatus: slaStatus,
+                        assignedTo: i < 3 ? 'Current User' : 'Unassigned',
+                        status: statuses[Math.floor(Math.random() * statuses.length)]
+                    };
+                });
+            }
+            
+            generateAIRecommendation() {
+                const recommendations = [
+                    'Auto-link to PO 4500012345',
+                    'Flag for manual review - price variance >5%',
+                    'Escalate to vendor management team',
+                    'Apply tolerance rule - quantity within 10%',
+                    'Request additional documentation'
+                ];
+                return recommendations[Math.floor(Math.random() * recommendations.length)];
+            }
+            
+            initializeEventListeners() {
+                // Filter controls
+                const priorityFilter = document.getElementById('priorityFilter');
+                const statusFilter = document.getElementById('statusFilter');
+                const slaFilter = document.getElementById('slaFilter');
+                
+                if (priorityFilter) priorityFilter.addEventListener('change', () => this.applyFilters());
+                if (statusFilter) statusFilter.addEventListener('change', () => this.applyFilters());
+                if (slaFilter) slaFilter.addEventListener('change', () => this.applyFilters());
+                
+                // Decision panel controls
+                const closeDecisionPanel = document.getElementById('closeDecisionPanel');
+                const acceptBtn = document.getElementById('acceptBtn');
+                const modifyBtn = document.getElementById('modifyBtn');
+                const rejectBtn = document.getElementById('rejectBtn');
+                const cancelDecision = document.getElementById('cancelDecision');
+                
+                if (closeDecisionPanel) closeDecisionPanel.addEventListener('click', () => this.closeDecisionPanel());
+                if (acceptBtn) acceptBtn.addEventListener('click', () => this.handleDecision('accept'));
+                if (modifyBtn) modifyBtn.addEventListener('click', () => this.handleDecision('modify'));
+                if (rejectBtn) rejectBtn.addEventListener('click', () => this.handleDecision('reject'));
+                if (cancelDecision) cancelDecision.addEventListener('click', () => this.closeDecisionPanel());
+                
+                // Form submission
+                const decisionForm = document.getElementById('hitlDecisionForm');
+                if (decisionForm) {
+                    decisionForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        this.submitDecision();
+                    });
+                }
+            }
+            
+            applyFilters() {
+                const priority = document.getElementById('priorityFilter').value;
+                const status = document.getElementById('statusFilter').value;
+                const sla = document.getElementById('slaFilter').value;
+                
+                this.queueItems = this.queueItems.map(item => {
+                    let shouldShow = true;
+                    
+                    if (priority && item.priority !== priority) shouldShow = false;
+                    if (status && item.status !== status) shouldShow = false;
+                    if (sla && item.slaStatus !== sla) shouldShow = false;
+                    
+                    item.hidden = !shouldShow;
+                    return item;
+                });
+                
+                this.renderQueue();
+            }
+            
+            renderQueue() {
+                const tbody = document.getElementById('hitlTableBody');
+                tbody.innerHTML = '';
+                
+                this.queueItems.filter(item => !item.hidden).forEach(item => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><span class="invoice-id">${item.invoiceId}</span></td>
+                        <td><span class="exception-type ${item.exceptionType.toLowerCase().replace(' ', '-')}">${item.exceptionType}</span></td>
+                        <td><span class="ai-recommendation">${item.aiRecommendation}</span></td>
+                        <td><span class="confidence-score ${window.AIPortal.getConfidenceColor(item.confidence)}">${item.confidence}%</span></td>
+                        <td><span class="priority-badge ${item.priority}">${item.priority.toUpperCase()}</span></td>
+                        <td><span class="sla-timer ${item.slaStatus}" data-time="${item.slaTimer}">${this.formatSLATimer(item.slaTimer)}</span></td>
+                        <td><span class="assigned-to">${item.assignedTo}</span></td>
+                        <td>
+                            <button class="btn btn-primary review-btn" data-id="${item.id}">Review</button>
+                        </td>
+                    `;
+                    
+                    tbody.appendChild(row);
+                });
+                
+                // Add event listeners to review buttons
+                document.querySelectorAll('.review-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const itemId = e.target.dataset.id;
+                        const item = this.queueItems.find(q => q.id === itemId);
+                        if (item) {
+                            this.showDecisionPanel(item);
+                        }
+                    });
+                });
+            }
+            
+            formatSLATimer(seconds) {
+                const hours = Math.floor(seconds / 3600);
+                const minutes = Math.floor((seconds % 3600) / 60);
+                const secs = seconds % 60;
+                
+                if (hours > 0) {
+                    return `${hours}h ${minutes}m`;
+                } else if (minutes > 0) {
+                    return `${minutes}m ${secs}s`;
+                } else {
+                    return `${secs}s`;
+                }
+            }
+            
+            startSLATimers() {
+                setInterval(() => {
+                    this.queueItems.forEach(item => {
+                        if (item.slaTimer > 0 && item.status !== 'resolved') {
+                            item.slaTimer--;
+                            
+                            // Update SLA status based on time remaining
+                            if (item.priority === 'high' && item.slaTimer < 60) {
+                                item.slaStatus = 'breached';
+                            } else if (item.priority === 'medium' && item.slaTimer < 120) {
+                                item.slaStatus = 'at-risk';
+                            } else if (item.priority === 'low' && item.slaTimer < 300) {
+                                item.slaStatus = 'at-risk';
+                            }
+                        }
+                    });
+                    
+                    this.updateSLATimers();
+                }, 1000);
+            }
+            
+            updateSLATimers() {
+                document.querySelectorAll('.sla-timer').forEach(timer => {
+                    const time = parseInt(timer.dataset.time);
+                    const status = timer.classList.contains('breached') ? 'breached' : 
+                                 timer.classList.contains('at-risk') ? 'at-risk' : 'safe';
+                    timer.textContent = this.formatSLATimer(time);
+                    timer.className = `sla-timer ${status}`;
+                });
+            }
+            
+            showDecisionPanel(item) {
+                this.selectedItem = item;
+                
+                // Populate context information
+                document.getElementById('contextInvoice').textContent = item.invoiceId;
+                document.getElementById('contextVendor').textContent = 'ABC Corporation'; // Mock data
+                document.getElementById('contextAmount').textContent = '$1,250.00'; // Mock data
+                document.getElementById('contextException').textContent = item.exceptionType;
+                document.getElementById('contextConfidence').textContent = item.confidence + '%';
+                document.getElementById('contextRecommendation').textContent = item.aiRecommendation;
+                
+                // Show decision panel
+                const decisionPanel = document.getElementById('decisionPanel');
+                decisionPanel.style.display = 'block';
+                
+                // Scroll to decision panel
+                decisionPanel.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            closeDecisionPanel() {
+                document.getElementById('decisionPanel').style.display = 'none';
+                this.selectedItem = null;
+                this.decisionType = null;
+                
+                // Reset form
+                document.getElementById('hitlDecisionForm').reset();
+                document.getElementById('decisionForm').style.display = 'none';
+                document.querySelector('.decision-buttons').style.display = 'flex';
+            }
+            
+            handleDecision(type) {
+                this.decisionType = type;
+                
+                // Show decision form
+                document.querySelector('.decision-buttons').style.display = 'none';
+                document.getElementById('decisionForm').style.display = 'block';
+                
+                // Show/hide modification group based on decision type
+                const modificationGroup = document.getElementById('modificationGroup');
+                if (type === 'modify') {
+                    modificationGroup.style.display = 'block';
+                } else {
+                    modificationGroup.style.display = 'none';
+                }
+                
+                // Focus on reason field
+                setTimeout(() => {
+                    document.getElementById('decisionReason').focus();
+                }, 100);
+            }
+            
+            submitDecision() {
+                const reason = document.getElementById('decisionReason').value;
+                const modificationDetails = document.getElementById('modificationDetails').value;
+                const learningTag = document.getElementById('learningTag').value;
+                
+                if (!reason.trim()) {
+                    alert('Please provide a decision reason');
+                    return;
+                }
+                
+                // Simulate API call
+                const decisionData = {
+                    itemId: this.selectedItem.id,
+                    decisionType: this.decisionType,
+                    reason: reason,
+                    modificationDetails: modificationDetails,
+                    learningTag: learningTag,
+                    timestamp: new Date().toISOString(),
+                    user: 'Current User'
+                };
+                
+                console.log('Submitting HITL decision:', decisionData);
+                
+                // Update queue item status
+                const itemIndex = this.queueItems.findIndex(item => item.id === this.selectedItem.id);
+                if (itemIndex !== -1) {
+                    this.queueItems[itemIndex].status = 'resolved';
+                    this.queueItems[itemIndex].decision = decisionData;
+                }
+                
+                // Show success message
+                alert(`Decision submitted successfully!\n\nType: ${this.decisionType}\nReason: ${reason}\nLearning Tag: ${learningTag || 'None'}`);
+                
+                // Close panel and refresh table
+                this.closeDecisionPanel();
+                this.renderQueue();
+            }
+        }
+        
+        // Initialize HITL Queue
+        document.addEventListener('DOMContentLoaded', function() {
+            new HITLQueue();
+        });
+    </script>
+</body>
+</html>

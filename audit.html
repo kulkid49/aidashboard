@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit & Compliance - AI Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Global Navigation -->
+    <nav class="nav-sidebar" role="navigation" aria-label="Main navigation">
+        <div class="nav-header">
+            <div class="nav-logo">
+                <i class="nav-icon">🤖</i>
+                <span>AI Portal</span>
+            </div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">
+                    <i class="nav-icon">📊</i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="workbench.html" class="nav-link">
+                    <i class="nav-icon">📋</i>
+                    <span>Invoice Workbench</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="insights.html" class="nav-link">
+                    <i class="nav-icon">🔍</i>
+                    <span>Exception Insights</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="hitl.html" class="nav-link">
+                    <i class="nav-icon">👤</i>
+                    <span>HITL Queue</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="activity.html" class="nav-link">
+                    <i class="nav-icon">⚡</i>
+                    <span>Agent Activity</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a href="audit.html" class="nav-link" aria-current="page">
+                    <i class="nav-icon">📋</i>
+                    <span>Audit & Compliance</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="config.html" class="nav-link">
+                    <i class="nav-icon">⚙️</i>
+                    <span>Configuration</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Top Header Bar -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <h1 class="page-title">Audit & Compliance</h1>
+            </div>
+            
+            <div class="header-right">
+                <!-- Company Selector -->
+                <div class="header-control">
+                    <label for="companySelect" class="visually-hidden">Company</label>
+                    <select id="companySelect" class="form-select">
+                        <option value="company-a">Company A</option>
+                        <option value="company-b">Company B</option>
+                        <option value="company-c">Company C</option>
+                    </select>
+                </div>
+                
+                <!-- Date Range -->
+                <div class="header-control">
+                    <label for="startDate" class="visually-hidden">Start Date</label>
+                    <input type="date" id="startDate" class="form-input" value="2024-01-01">
+                </div>
+                <div class="header-control">
+                    <label for="endDate" class="visually-hidden">End Date</label>
+                    <input type="date" id="endDate" class="form-input" value="2024-12-31">
+                </div>
+                
+                <!-- User Profile -->
+                <div class="header-control user-profile">
+                    <div class="user-avatar" id="userAvatar" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                        <i class="user-icon">👤</i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-info">
+                            <strong>AP Processor</strong>
+                            <small>Logged in as Processor</small>
+                        </div>
+                        <div class="user-personas">
+                            <button class="persona-option" data-persona="processor">AP Processor</button>
+                            <button class="persona-option" data-persona="manager">AP Manager</button>
+                            <button class="persona-option" data-persona="admin">System Admin</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Audit & Compliance Content -->
+        <div class="content-area">
+            <!-- Audit Summary -->
+            <section class="audit-summary-section">
+                <div class="audit-summary-grid">
+                    <div="summary-card">
+                        <div class="summary-header">
+                            <h3>Total Decisions</h3>
+                            <span class="summary-icon">📊</span>
+                        </div>
+                        <div class="summary-value">1,247</div>
+                        <div class="summary-subtitle">This month</div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <h3>AI Decisions</h3>
+                            <span class="summary-icon">🤖</span>
+                        </div>
+                        <div class="summary-value">1,089</div>
+                        <div class="summary-subtitle">87.3% of total</div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <h3>Human Decisions</h3>
+                            <span class="summary-icon">👤</span>
+                        </div>
+                        <div class="summary-value">158</div>
+                        <div class="summary-subtitle">12.7% of total</div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <h3>Audit Trail</h3>
+                            <span class="summary-icon">📋</span>
+                        </div>
+                        <div class="summary-value">100%</div>
+                        <div class="summary-subtitle">Complete traceability</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Decision Ledger -->
+            <section class="decision-ledger-section">
+                <div class="section-header">
+                    <h2>Decision Ledger</h2>
+                    <div class="ledger-actions">
+                        <input type="text" id="searchLedger" class="form-input" placeholder="Search decisions...">
+                        <select id="decisionTypeFilter" class="form-select">
+                            <option value="">All Types</option>
+                            <option value="ai">AI Decisions</option>
+                            <option value="human">Human Decisions</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table" id="auditTable">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Invoice ID</th>
+                                <th>Who Decided</th>
+                                <th>Decision Type</th>
+                                <th>Justification</th>
+                                <th>Confidence</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditTableBody">
+                            <!-- Table rows will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-footer">
+                    <div class="table-info">
+                        Showing <span id="showingCount">10</span> of <span id="totalCount">1,247</span> decisions
+                    </div>
+                    <div class="table-pagination">
+                        <button class="pagination-btn" id="prevPage" disabled>Previous</button>
+                        <span class="page-info">Page <span id="currentPage">1</span> of <span id="totalPages">125</span></span>
+                        <button class="pagination-btn" id="nextPage">Next</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Explainability Panel -->
+            <section class="explainability-section">
+                <div class="section-header">
+                    <h2>Explainability Report</h2>
+                    <button class="btn btn-link toggle-explainability" id="toggleExplainability">Show Details</button>
+                </div>
+                
+                <div class="explainability-content" id="explainabilityContent" style="display: none;">
+                    <div class="explainability-summary">
+                        <h3>Decision Explanation Summary</h3>
+                        <div class="explanation-grid">
+                            <div class="explanation-card">
+                                <h4>Why this PO was added:</h4>
+                                <ul>
+                                    <li>Vendor ABC Corp has active PO 4500012345</li>
+                                    <li>Invoice amount ($1,250) matches PO amount ($1,250)</li>
+                                    <li>Invoice date within PO validity period</li>
+                                    <li>Goods receipt confirmed for same PO</li>
+                                </ul>
+                                <div class="explanation-confidence">
+                                    <span class="confidence-label">AI Confidence:</span>
+                                    <span class="confidence-value high">94%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="explanation-card">
+                                <h4>Why tax was calculated:</h4>
+                                <ul>
+                                    <li>Vendor is tax-relevant (country: US)</li>
+                                    <li>Item category requires tax calculation</li>
+                                    <li>Tax code determined from vendor master</li>
+                                    <li>Applied standard tax rate of 8.25%</li>
+                                </ul>
+                                <div class="explanation-confidence">
+                                    <span class="confidence-label">AI Confidence:</span>
+                                    <span class="confidence-value high">91%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="explanation-card">
+                                <h4>Why payment terms were set:</h4>
+                                <ul>
+                                    <li>Vendor master data specifies Net 30</li>
+                                    <li>No special terms in purchase order</li>
+                                    <li>Standard terms apply for this vendor group</li>
+                                    <li>Early payment discount not applicable</li>
+                                </ul>
+                                <div class="explanation-confidence">
+                                    <span class="confidence-label">AI Confidence:</span>
+                                    <span class="confidence-value medium">85%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="explainability-details">
+                        <h3>Detailed Reasoning</h3>
+                        <div class="reasoning-steps">
+                            <div class="reasoning-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Data Collection</h4>
+                                    <p>Collected all relevant data from SAP including vendor master, purchase orders, goods receipts, and historical patterns.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="reasoning-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Pattern Analysis</h4>
+                                    <p>Analyzed 847 similar invoices from the past 6 months to identify common patterns and successful resolution strategies.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="reasoning-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Business Rule Application</h4>
+                                    <p>Applied 23 business rules including tolerance checks, vendor-specific rules, and compliance requirements.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="reasoning-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Confidence Calculation</h4>
+                                    <p>Calculated confidence scores using ensemble methods combining multiple ML models and rule-based validations.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Export Options -->
+            <section class="export-section">
+                <div class="section-header">
+                    <h2>Export Options</h2>
+                </div>
+                
+                <div class="export-grid">
+                    <div class="export-card">
+                        <div class="export-icon">📄</div>
+                        <h3>Export Audit PDF</h3>
+                        <p>Generate comprehensive audit report with all decisions and justifications</p>
+                        <button class="btn btn-primary export-btn" id="exportPDF">Download PDF</button>
+                    </div>
+                    
+                    <div class="export-card">
+                        <div class="export-icon">📊</div>
+                        <h3>Export Excel</h3>
+                        <p>Export decision ledger to Excel format for analysis and reporting</p>
+                        <button class="btn btn-primary export-btn" id="exportExcel">Download Excel</button>
+                    </div>
+                    
+                    <div class="export-card">
+                        <div class="export-icon">📋</div>
+                        <h3>Export CSV</h3>
+                        <p>Export raw data in CSV format for integration with external systems</p>
+                        <button class="btn btn-primary export-btn" id="exportCSV">Download CSV</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="scripts.js"></script>
+    <script>
+        // Audit & Compliance functionality
+        class AuditCompliance {
+            constructor() {
+                this.currentPage = 1;
+                this.recordsPerPage = 10;
+                this.decisions = this.generateMockDecisions();
+                this.filteredDecisions = [...this.decisions];
+                
+                this.initializeEventListeners();
+                this.renderTable();
+            }
+            
+            generateMockDecisions() {
+                const decisions = [];
+                const decisionTypes = ['Auto-Resolved', 'Manual Review', 'Escalated', 'Rejected'];
+                const whoDecided = ['AI System', 'AP Processor', 'AP Manager', 'System Admin'];
+                
+                for (let i = 0; i < 1247; i++) {
+                    const isAI = Math.random() > 0.3;
+                    const decisionType = decisionTypes[Math.floor(Math.random() * decisionTypes.length)];
+                    const who = isAI ? 'AI System' : whoDecided[Math.floor(Math.random() * whoDecided.length)];
+                    const confidence = isAI ? Math.floor(Math.random() * 30) + 70 : Math.floor(Math.random() * 40) + 40;
+                    
+                    decisions.push({
+                        id: `AUDIT${String(i + 1).padStart(6, '0')}`,
+                        timestamp: new Date(2024, 0, Math.floor(Math.random() * 30) + 1, Math.floor(Math.random() * 24), Math.floor(Math.random() * 60)),
+                        invoiceId: `1234${Math.floor(Math.random() * 900) + 100}`,
+                        whoDecided: who,
+                        decisionType: decisionType,
+                        justification: this.generateJustification(decisionType, who),
+                        confidence: confidence
+                    });
+                }
+                
+                return decisions.sort((a, b) => b.timestamp - a.timestamp);
+            }
+            
+            generateJustification(decisionType, whoDecided) {
+                const justifications = {
+                    'AI System': [
+                        'Matched invoice to PO using pattern recognition with 87% confidence',
+                        'Applied business rules for vendor ABC Corporation successfully',
+                        'Auto-corrected tax calculation based on jurisdiction rules',
+                        'Linked to existing purchase order with tolerance acceptance',
+                        'Resolved quantity mismatch using historical pattern analysis'
+                    ],
+                    'AP Processor': [
+                        'Verified vendor information and approved invoice processing',
+                        'Confirmed exception resolution based on business knowledge',
+                        'Validated AI recommendation and provided manual override',
+                        'Reviewed supporting documents and approved payment',
+                        'Escalated to manager for complex exception handling'
+                    ],
+                    'AP Manager': [
+                        'Approved high-value invoice based on business justification',
+                        'Reviewed escalation and confirmed exception handling',
+                        'Validated compliance requirements and signed off',
+                        'Authorized manual intervention for special case',
+                        'Confirmed vendor relationship and payment terms'
+                    ],
+                    'System Admin': [
+                        'Performed system maintenance and configuration update',
+                        'Resolved technical exception through system intervention',
+                        'Updated master data and validated changes',
+                        'Executed emergency procedure for critical invoice',
+                        'Applied system-wide rule change and validated impact'
+                    ]
+                };
+                
+                const options = justifications[whoDecided] || justifications['AI System'];
+                return options[Math.floor(Math.random() * options.length)];
+            }
+            
+            initializeEventListeners() {
+                // Search functionality
+                const searchInput = document.getElementById('searchLedger');
+                if (searchInput) {
+                    searchInput.addEventListener('input', () => this.handleSearch());
+                }
+                
+                // Filter functionality
+                const decisionTypeFilter = document.getElementById('decisionTypeFilter');
+                if (decisionTypeFilter) {
+                    decisionTypeFilter.addEventListener('change', () => this.applyFilters());
+                }
+                
+                // Pagination
+                const prevPageBtn = document.getElementById('prevPage');
+                const nextPageBtn = document.getElementById('nextPage');
+                
+                if (prevPageBtn) prevPageBtn.addEventListener('click', () => this.changePage(-1));
+                if (nextPageBtn) nextPageBtn.addEventListener('click', () => this.changePage(1));
+                
+                // Export buttons
+                const exportPDF = document.getElementById('exportPDF');
+                const exportExcel = document.getElementById('exportExcel');
+                const exportCSV = document.getElementById('exportCSV');
+                
+                if (exportPDF) exportPDF.addEventListener('click', () => this.exportData('pdf'));
+                if (exportExcel) exportExcel.addEventListener('click', () => this.exportData('excel'));
+                if (exportCSV) exportCSV.addEventListener('click', () => this.exportData('csv'));
+                
+                // Toggle explainability
+                const toggleExplainability = document.getElementById('toggleExplainability');
+                if (toggleExplainability) {
+                    toggleExplainability.addEventListener('click', () => {
+                        const content = document.getElementById('explainabilityContent');
+                        const isVisible = content.style.display !== 'none';
+                        content.style.display = isVisible ? 'none' : 'block';
+                        toggleExplainability.textContent = isVisible ? 'Show Details' : 'Hide Details';
+                    });
+                }
+            }
+            
+            handleSearch() {
+                const searchTerm = document.getElementById('searchLedger').value.toLowerCase();
+                this.applyFilters(searchTerm);
+            }
+            
+            applyFilters(searchTerm = '') {
+                const decisionType = document.getElementById('decisionTypeFilter').value;
+                
+                this.filteredDecisions = this.decisions.filter(decision => {
+                    const matchesSearch = !searchTerm || 
+                        decision.invoiceId.toLowerCase().includes(searchTerm) ||
+                        decision.whoDecided.toLowerCase().includes(searchTerm) ||
+                        decision.justification.toLowerCase().includes(searchTerm);
+                    
+                    const matchesType = !decisionType || 
+                        (decisionType === 'ai' && decision.whoDecided === 'AI System') ||
+                        (decisionType === 'human' && decision.whoDecided !== 'AI System');
+                    
+                    return matchesSearch && matchesType;
+                });
+                
+                this.currentPage = 1;
+                this.renderTable();
+            }
+            
+            changePage(direction) {
+                const totalPages = Math.ceil(this.filteredDecisions.length / this.recordsPerPage);
+                const newPage = this.currentPage + direction;
+                
+                if (newPage >= 1 && newPage <= totalPages) {
+                    this.currentPage = newPage;
+                    this.renderTable();
+                }
+            }
+            
+            renderTable() {
+                // Paginate
+                const startIndex = (this.currentPage - 1) * this.recordsPerPage;
+                const endIndex = startIndex + this.recordsPerPage;
+                const paginatedDecisions = this.filteredDecisions.slice(startIndex, endIndex);
+                
+                // Render table rows
+                const tbody = document.getElementById('auditTableBody');
+                tbody.innerHTML = '';
+                
+                paginatedDecisions.forEach(decision => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><span class="timestamp">${this.formatTimestamp(decision.timestamp)}</span></td>
+                        <td><span class="invoice-id">${decision.invoiceId}</span></td>
+                        <td><span class="decision-maker ${decision.whoDecided === 'AI System' ? 'ai' : 'human'}">${decision.whoDecided}</span></td>
+                        <td><span class="decision-type-badge ${decision.decisionType.toLowerCase().replace(' ', '-')}">${decision.decisionType}</span></td>
+                        <td><span class="justification-text">${decision.justification}</span></td>
+                        <td><span class="confidence-score ${window.AIPortal.getConfidenceColor(decision.confidence)}">${decision.confidence}%</span></td>
+                        <td>
+                            <button class="btn btn-link view-details" data-id="${decision.id}">View Details</button>
+                        </td>
+                    `;
+                    
+                    tbody.appendChild(row);
+                });
+                
+                // Update pagination controls
+                this.updatePaginationControls();
+            }
+            
+            updatePaginationControls() {
+                const totalPages = Math.ceil(this.filteredDecisions.length / this.recordsPerPage);
+                const prevBtn = document.getElementById('prevPage');
+                const nextBtn = document.getElementById('nextPage');
+                const currentPageSpan = document.getElementById('currentPage');
+                const totalPagesSpan = document.getElementById('totalPages');
+                const showingCount = document.getElementById('showingCount');
+                const totalCount = document.getElementById('totalCount');
+                
+                if (prevBtn) prevBtn.disabled = this.currentPage === 1;
+                if (nextBtn) nextBtn.disabled = this.currentPage === totalPages;
+                if (currentPageSpan) currentPageSpan.textContent = this.currentPage;
+                if (totalPagesSpan) totalPagesSpan.textContent = totalPages;
+                if (showingCount) showingCount.textContent = Math.min(this.recordsPerPage, this.filteredDecisions.length - (this.currentPage - 1) * this.recordsPerPage);
+                if (totalCount) totalCount.textContent = this.filteredDecisions.length;
+            }
+            
+            formatTimestamp(date) {
+                return date.toLocaleString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+            
+            exportData(format) {
+                const data = this.filteredDecisions.map(decision => ({
+                    'Timestamp': this.formatTimestamp(decision.timestamp),
+                    'Invoice ID': decision.invoiceId,
+                    'Decision Maker': decision.whoDecided,
+                    'Decision Type': decision.decisionType,
+                    'Justification': decision.justification,
+                    'Confidence': `${decision.confidence}%`
+                }));
+                
+                if (format === 'csv') {
+                    this.exportToCSV(data);
+                } else if (format === 'excel') {
+                    this.exportToExcel(data);
+                } else if (format === 'pdf') {
+                    this.exportToPDF(data);
+                }
+            }
+            
+            exportToCSV(data) {
+                const headers = Object.keys(data[0]);
+                const csvContent = [
+                    headers.join(','),
+                    ...data.map(row => headers.map(header => `"${row[header]}"`).join(','))
+                ].join('\n');
+                
+                const blob = new Blob([csvContent], { type: 'text/csv' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `audit_decisions_${new Date().toISOString().split('T')[0]}.csv`;
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+            
+            exportToExcel(data) {
+                // Simulate Excel export
+                alert('Excel export functionality would be implemented here.\n\nThis would generate an Excel file with the audit data including formatting, multiple sheets, and charts.');
+            }
+            
+            exportToPDF(data) {
+                // Simulate PDF export
+                alert('PDF export functionality would be implemented here.\n\nThis would generate a comprehensive PDF report with:\n- Executive summary\n- Decision statistics\n- Detailed audit trail\n- Compliance metrics\n- Charts and visualizations');
+            }
+        }
+        
+        // Initialize Audit & Compliance
+        document.addEventListener('DOMContentLoaded', function() {
+            new AuditCompliance();
+        });
+    </script>
+</body>
+</html>

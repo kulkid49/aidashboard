@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Portal - SAP Accounts Payable Exception Handling</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Global Navigation -->
+    <nav class="nav-sidebar" role="navigation" aria-label="Main navigation">
+        <div class="nav-header">
+            <div class="nav-logo">
+                <i class="nav-icon">🤖</i>
+                <span>AI Portal</span>
+            </div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item active">
+                <a href="index.html" class="nav-link" aria-current="page">
+                    <i class="nav-icon">📊</i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="workbench.html" class="nav-link">
+                    <i class="nav-icon">📋</i>
+                    <span>Invoice Workbench</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="insights.html" class="nav-link">
+                    <i class="nav-icon">🔍</i>
+                    <span>Exception Insights</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="hitl.html" class="nav-link">
+                    <i class="nav-icon">👤</i>
+                    <span>HITL Queue</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="activity.html" class="nav-link">
+                    <i class="nav-icon">⚡</i>
+                    <span>Agent Activity</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="audit.html" class="nav-link">
+                    <i class="nav-icon">📋</i>
+                    <span>Audit & Compliance</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="config.html" class="nav-link">
+                    <i class="nav-icon">⚙️</i>
+                    <span>Configuration</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Top Header Bar -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <h1 class="page-title">Dashboard</h1>
+            </div>
+            
+            <div class="header-right">
+                <!-- Company Selector -->
+                <div class="header-control">
+                    <label for="companySelect" class="visually-hidden">Company</label>
+                    <select id="companySelect" class="form-select">
+                        <option value="company-a">Company A</option>
+                        <option value="company-b">Company B</option>
+                        <option value="company-c">Company C</option>
+                    </select>
+                </div>
+                
+                <!-- Date Range -->
+                <div class="header-control">
+                    <label for="startDate" class="visually-hidden">Start Date</label>
+                    <input type="date" id="startDate" class="form-input" value="2024-01-01">
+                </div>
+                <div class="header-control">
+                    <label for="endDate" class="visually-hidden">End Date</label>
+                    <input type="date" id="endDate" class="form-input" value="2024-12-31">
+                </div>
+                
+                <!-- User Profile -->
+                <div class="header-control user-profile">
+                    <div class="user-avatar" id="userAvatar" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                        <i class="user-icon">👤</i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-info">
+                            <strong>AP Processor</strong>
+                            <small>Logged in as Processor</small>
+                        </div>
+                        <div class="user-personas">
+                            <button class="persona-option" data-persona="processor">AP Processor</button>
+                            <button class="persona-option" data-persona="manager">AP Manager</button>
+                            <button class="persona-option" data-persona="admin">System Admin</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="content-area">
+            <!-- KPI Cards Row -->
+            <section class="kpi-section" aria-label="Key Performance Indicators">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>First Pass Posting Accuracy</h3>
+                            <div class="kpi-trend positive">↗</div>
+                        </div>
+                        <div class="kpi-value" data-target="95">0</div>
+                        <div class="kpi-unit">%</div>
+                        <div class="kpi-subtitle">vs 87% last month</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>Automation Hit Rate</h3>
+                            <div class="kpi-trend positive">↗</div>
+                        </div>
+                        <div class="kpi-value" data-target="92">0</div>
+                        <div class="kpi-unit">%</div>
+                        <div class="kpi-subtitle">vs 84% last month</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>Exception Resolution Time</h3>
+                            <div class="kpi-trend negative">↘</div>
+                        </div>
+                        <div class="kpi-value" data-target="4.2">0</div>
+                        <div class="kpi-unit">hours</div>
+                        <div class="kpi-subtitle">vs 8.5 hours last month</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>AI Confidence Score</h3>
+                            <div class="kpi-trend positive">↗</div>
+                        </div>
+                        <div class="kpi-value" data-target="88">0</div>
+                        <div class="kpi-unit">%</div>
+                        <div class="kpi-subtitle">Average across all decisions</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="charts-grid">
+                    <!-- Exception Distribution Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Exception Distribution</h3>
+                            <div class="chart-actions">
+                                <button class="chart-action" data-tooltip="View details">ℹ️</button>
+                            </div>
+                        </div>
+                        <div class="chart-content">
+                            <canvas id="exceptionChart" width="400" height="300"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Trend Analysis Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Automation vs Manual Trend</h3>
+                            <div class="chart-actions">
+                                <button class="chart-action" data-tooltip="View details">ℹ️</button>
+                            </div>
+                        </div>
+                        <div class="chart-content">
+                            <canvas id="trendChart" width="400" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Business Impact Section -->
+            <section class="impact-section">
+                <h2>Business Impact</h2>
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <div class="impact-icon">💰</div>
+                        <div class="impact-content">
+                            <h3>Estimated Cost Savings</h3>
+                            <div class="impact-value">$245,000</div>
+                            <div class="impact-subtitle">Annual savings from automation</div>
+                        </div>
+                    </div>
+                    
+                    <div class="impact-card">
+                        <div class="impact-icon">⏱️</div>
+                        <div class="impact-content">
+                            <h3>Cycle Time Improvement</h3>
+                            <div class="impact-value">65%</div>
+                            <div class="impact-subtitle">Faster invoice processing</div>
+                        </div>
+                    </div>
+                    
+                    <div class="impact-card">
+                        <div class="impact-icon">📈</div>
+                        <div class="impact-content">
+                            <h3>Accuracy Improvement</h3>
+                            <div class="impact-value">12%</div>
+                            <div class="impact-subtitle">Reduction in posting errors</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

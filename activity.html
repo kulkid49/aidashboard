@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Activity Monitor - AI Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Global Navigation -->
+    <nav class="nav-sidebar" role="navigation" aria-label="Main navigation">
+        <div class="nav-header">
+            <div class="nav-logo">
+                <i class="nav-icon">🤖</i>
+                <span>AI Portal</span>
+            </div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">
+                    <i class="nav-icon">📊</i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="workbench.html" class="nav-link">
+                    <i class="nav-icon">📋</i>
+                    <span>Invoice Workbench</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="insights.html" class="nav-link">
+                    <i class="nav-icon">🔍</i>
+                    <span>Exception Insights</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="hitl.html" class="nav-link">
+                    <i class="nav-icon">👤</i>
+                    <span>HITL Queue</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a href="activity.html" class="nav-link" aria-current="page">
+                    <i class="nav-icon">⚡</i>
+                    <span>Agent Activity</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="audit.html" class="nav-link">
+                    <i class="nav-icon">📋</i>
+                    <span>Audit & Compliance</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="config.html" class="nav-link">
+                    <i class="nav-icon">⚙️</i>
+                    <span>Configuration</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Top Header Bar -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <h1 class="page-title">Agent Activity Monitor</h1>
+            </div>
+            
+            <div class="header-right">
+                <!-- Company Selector -->
+                <div class="header-control">
+                    <label for="companySelect" class="visually-hidden">Company</label>
+                    <select id="companySelect" class="form-select">
+                        <option value="company-a">Company A</option>
+                        <option value="company-b">Company B</option>
+                        <option value="company-c">Company C</option>
+                    </select>
+                </div>
+                
+                <!-- Date Range -->
+                <div class="header-control">
+                    <label for="startDate" class="visually-hidden">Start Date</label>
+                    <input type="date" id="startDate" class="form-input" value="2024-01-01">
+                </div>
+                <div class="header-control">
+                    <label for="endDate" class="visually-hidden">End Date</label>
+                    <input type="date" id="endDate" class="form-input" value="2024-12-31">
+                </div>
+                
+                <!-- User Profile -->
+                <div class="header-control user-profile">
+                    <div class="user-avatar" id="userAvatar" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                        <i class="user-icon">👤</i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-info">
+                            <strong>AP Processor</strong>
+                            <small>Logged in as Processor</small>
+                        </div>
+                        <div class="user-personas">
+                            <button class="persona-option" data-persona="processor">AP Processor</button>
+                            <button class="persona-option" data-persona="manager">AP Manager</button>
+                            <button class="persona-option" data-persona="admin">System Admin</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Agent Activity Content -->
+        <div class="content-area">
+            <!-- Agent Status Overview -->
+            <section class="agent-status-section">
+                <div class="agent-status-grid">
+                    <div class="status-card">
+                        <div class="status-header">
+                            <h3>Active Agents</h3>
+                            <div class="status-indicator active"></div>
+                        </div>
+                        <div class="status-value">6</div>
+                        <div class="status-subtitle">Currently processing</div>
+                    </div>
+                    
+                    <div class="status-card">
+                        <div class="status-header">
+                            <h3>Completed Today</h3>
+                            <div class="status-indicator completed"></div>
+                        </div>
+                        <div class="status-value">147</div>
+                        <div class="status-subtitle">Tasks processed</div>
+                    </div>
+                    
+                    <div class="status-card">
+                        <div class="status-header">
+                            <h3>Avg Processing Time</h3>
+                            <div class="status-indicator performance"></div>
+                        </div>
+                        <div class="status-value">2.3s</div>
+                        <div class="status-subtitle">Per task</div>
+                    </div>
+                    
+                    <div class="status-card">
+                        <div class="status-header">
+                            <h3>Error Rate</h3>
+                            <div class="status-indicator error"></div>
+                        </div>
+                        <div class="status-value">0.8%</div>
+                        <div class="status-subtitle">Last 24 hours</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Agent Timeline -->
+            <section class="agent-timeline-section">
+                <div class="section-header">
+                    <h2>Agent Timeline</h2>
+                    <button class="btn btn-link" id="refreshTimeline">🔄 Refresh</button>
+                </div>
+                
+                <div class="timeline-container" id="agentTimeline">
+                    <!-- Timeline items will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Decision Trace -->
+            <section class="decision-trace-section">
+                <div class="section-header">
+                    <h2>Decision Trace</h2>
+                    <button class="btn btn-link toggle-trace" id="toggleTrace">Show Details</button>
+                </div>
+                
+                <div class="trace-content" id="traceContent" style="display: none;">
+                    <div class="trace-steps">
+                        <div class="trace-step completed">
+                            <div class="step-icon">✓</div>
+                            <div class="step-content">
+                                <h4>Data Extraction</h4>
+                                <p>Extracted invoice data from PDF using OCR and NLP</p>
+                                <div class="step-metadata">
+                                    <span class="metadata-item">Duration: 0.8s</span>
+                                    <span class="metadata-item">Confidence: 94%</span>
+                                    <span class="metadata-item">Status: Success</span>
+                                </div>
+                            </div>
+                            <button class="step-details-btn" data-step="extraction">View Details</button>
+                        </div>
+                        
+                        <div class="trace-step completed">
+                            <div class="step-icon">✓</div>
+                            <div class="step-content">
+                                <h4>Validation</h4>
+                                <p>Validated extracted data against SAP master data and business rules</p>
+                                <div class="step-metadata">
+                                    <span class="metadata-item">Duration: 1.2s</span>
+                                    <span class="metadata-item">Rules Applied: 15</span>
+                                    <span class="metadata-item">Status: Success</span>
+                                </div>
+                            </div>
+                            <button class="step-details-btn" data-step="validation">View Details</button>
+                        </div>
+                        
+                        <div class="trace-step in-progress">
+                            <div class="step-icon">⚡</div>
+                            <div class="step-content">
+                                <h4>Exception Handling</h4>
+                                <p>Processing exception: Missing PO Reference</p>
+                                <div class="step-metadata">
+                                    <span class="metadata-item">Duration: 0.3s</span>
+                                    <span class="metadata-item">AI Confidence: 78%</span>
+                                    <span class="metadata-item">Status: In Progress</span>
+                                </div>
+                            </div>
+                            <button class="step-details-btn" data-step="exception">View Details</button>
+                        </div>
+                        
+                        <div class="trace-step pending">
+                            <div class="step-icon">⏳</div>
+                            <div class="step-content">
+                                <h4>Decision Making</h4>
+                                <p>Awaiting HITL review for low confidence decisions</p>
+                                <div class="step-metadata">
+                                    <span class="metadata-item">Estimated: 2.5s</span>
+                                    <span class="metadata-item">Queue Position: 3</span>
+                                    <span class="metadata-item">Status: Pending</span>
+                                </div>
+                            </div>
+                            <button class="step-details-btn" data-step="decision">View Details</button>
+                        </div>
+                        
+                        <div class="trace-step pending">
+                            <div class="step-icon">📤</div>
+                            <div class="step-content">
+                                <h4>SAP Integration</h4>
+                                <p>Ready to post to SAP upon decision completion</p>
+                                <div class="step-metadata">
+                                    <span class="metadata-item">Estimated: 0.5s</span>
+                                    <span class="metadata-item">Connection: Active</span>
+                                    <span class="metadata-item">Status: Ready</span>
+                                </div>
+                            </div>
+                            <button class="step-details-btn" data-step="integration">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Integration Status -->
+            <section class="integration-status-section">
+                <div class="section-header">
+                    <h2>Integration Status</h2>
+                </div>
+                
+                <div class="integration-grid">
+                    <div class="integration-card">
+                        <div class="integration-header">
+                            <h3>SAP System</h3>
+                            <div class="status-badge connected">Connected</div>
+                        </div>
+                        <div class="integration-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Last Sync:</span>
+                                <span class="detail-value">2 minutes ago</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Response Time:</span>
+                                <span class="detail-value">0.3s</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Success Rate:</span>
+                                <span class="detail-value">99.2%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="integration-card">
+                        <div class="integration-header">
+                            <h3>Process Director</h3>
+                            <div class="status-badge synced">Synced</div>
+                        </div>
+                        <div class="integration-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Last Update:</span>
+                                <span class="detail-value">1 minute ago</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Queue Size:</span>
+                                <span class="detail-value">23 items</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Sync Status:</span>
+                                <span class="detail-value">Real-time</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="integration-card">
+                        <div class="integration-header">
+                            <h3>AI Model Service</h3>
+                            <div class="status-badge active">Active</div>
+                        </div>
+                        <div class="integration-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Model Version:</span>
+                                <span class="detail-value">v2.1.4</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Inference Time:</span>
+                                <span class="detail-value">0.8s</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Accuracy:</span>
+                                <span class="detail-value">94.7%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="scripts.js"></script>
+    <script>
+        // Agent Activity Monitor functionality
+        class AgentActivityMonitor {
+            constructor() {
+                this.agents = this.generateMockAgents();
+                this.timelineEvents = this.generateTimelineEvents();
+                this.initializeEventListeners();
+                this.renderTimeline();
+                this.startRealTimeUpdates();
+            }
+            
+            generateMockAgents() {
+                return [
+                    { id: 'extraction', name: 'Data Extraction Agent', status: 'active', icon: '📄' },
+                    { id: 'validation', name: 'Validation Agent', status: 'active', icon: '✅' },
+                    { id: 'exception', name: 'Exception Handler', status: 'processing', icon: '⚠️' },
+                    { id: 'decision', name: 'Decision Agent', status: 'pending', icon: '🧠' },
+                    { id: 'integration', name: 'Integration Agent', status: 'ready', icon: '🔗' },
+                    { id: 'monitoring', name: 'Monitoring Agent', status: 'active', icon: '👁️' }
+                ];
+            }
+            
+            generateTimelineEvents() {
+                const events = [];
+                const now = new Date();
+                
+                for (let i = 0; i < 20; i++) {
+                    const time = new Date(now.getTime() - (i * 2 * 60 * 1000)); // 2 minutes apart
+                    const agent = this.agents[Math.floor(Math.random() * this.agents.length)];
+                    
+                    events.push({
+                        id: `event-${i}`,
+                        time: time,
+                        agent: agent,
+                        action: this.generateAction(),
+                        status: this.generateStatus(),
+                        details: this.generateDetails()
+                    });
+                }
+                
+                return events.reverse();
+            }
+            
+            generateAction() {
+                const actions = [
+                    'Extracted invoice data from PDF',
+                    'Validated vendor information',
+                    'Detected missing PO reference',
+                    'Applied business rules',
+                    'Calculated confidence score',
+                    'Flagged for HITL review',
+                    'Auto-resolved exception',
+                    'Updated SAP record',
+                    'Generated audit trail'
+                ];
+                return actions[Math.floor(Math.random() * actions.length)];
+            }
+            
+            generateStatus() {
+                const statuses = ['completed', 'processing', 'pending', 'failed'];
+                return statuses[Math.floor(Math.random() * statuses.length)];
+            }
+            
+            generateDetails() {
+                return {
+                    duration: `${(Math.random() * 3 + 0.5).toFixed(1)}s`,
+                    confidence: `${Math.floor(Math.random() * 30) + 70}%`,
+                    rules: Math.floor(Math.random() * 10) + 5,
+                    memory: `${(Math.random() * 50 + 100).toFixed(0)}MB`
+                };
+            }
+            
+            initializeEventListeners() {
+                const refreshBtn = document.getElementById('refreshTimeline');
+                const toggleTraceBtn = document.getElementById('toggleTrace');
+                
+                if (refreshBtn) {
+                    refreshBtn.addEventListener('click', () => {
+                        refreshBtn.textContent = '🔄 Refreshing...';
+                        setTimeout(() => {
+                            this.timelineEvents = this.generateTimelineEvents();
+                            this.renderTimeline();
+                            refreshBtn.textContent = '🔄 Refresh';
+                        }, 1000);
+                    });
+                }
+                
+                if (toggleTraceBtn) {
+                    toggleTraceBtn.addEventListener('click', () => {
+                        const traceContent = document.getElementById('traceContent');
+                        const isVisible = traceContent.style.display !== 'none';
+                        traceContent.style.display = isVisible ? 'none' : 'block';
+                        toggleTraceBtn.textContent = isVisible ? 'Show Details' : 'Hide Details';
+                    });
+                }
+                
+                // Step details buttons
+                document.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('step-details-btn')) {
+                        const step = e.target.dataset.step;
+                        this.showStepDetails(step);
+                    }
+                });
+            }
+            
+            renderTimeline() {
+                const timeline = document.getElementById('agentTimeline');
+                timeline.innerHTML = '';
+                
+                this.timelineEvents.forEach((event, index) => {
+                    const timelineItem = document.createElement('div');
+                    timelineItem.className = 'timeline-item';
+                    timelineItem.innerHTML = `
+                        <div class="timeline-time">${this.formatTime(event.time)}</div>
+                        <div class="timeline-icon ${event.status}">${event.agent.icon}</div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <h4>${event.agent.name}</h4>
+                                <span class="timeline-status ${event.status}">${event.status.toUpperCase()}</span>
+                            </div>
+                            <p>${event.action}</p>
+                            <div class="timeline-details">
+                                <span class="detail-item">⏱️ ${event.details.duration}</span>
+                                <span class="detail-item">🎯 ${event.details.confidence}</span>
+                                <span class="detail-item">📋 ${event.details.rules} rules</span>
+                                <span class="detail-item">💾 ${event.details.memory}</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    timeline.appendChild(timelineItem);
+                });
+            }
+            
+            formatTime(date) {
+                const now = new Date();
+                const diff = now.getTime() - date.getTime();
+                const minutes = Math.floor(diff / (1000 * 60));
+                
+                if (minutes < 1) return 'Just now';
+                if (minutes < 60) return `${minutes}m ago`;
+                
+                const hours = Math.floor(minutes / 60);
+                if (hours < 24) return `${hours}h ago`;
+                
+                return date.toLocaleTimeString();
+            }
+            
+            showStepDetails(step) {
+                const details = {
+                    extraction: {
+                        title: 'Data Extraction Details',
+                        content: `
+                            <p><strong>Input:</strong> Invoice PDF document</p>
+                            <p><strong>Process:</strong> OCR + NLP processing</p>
+                            <p><strong>Output:</strong> Structured invoice data</p>
+                            <p><strong>Confidence:</strong> 94%</p>
+                            <p><strong>Processing Time:</strong> 0.8 seconds</p>
+                            <p><strong>Key Fields Extracted:</strong></p>
+                            <ul>
+                                <li>Invoice Number: 12345</li>
+                                <li>Vendor: ABC Corporation</li>
+                                <li>Amount: $1,250.00</li>
+                                <li>Date: 2024-01-15</li>
+                            </ul>
+                        `
+                    },
+                    validation: {
+                        title: 'Validation Details',
+                        content: `
+                            <p><strong>Input:</strong> Extracted invoice data</p>
+                            <p><strong>Process:</strong> Business rule validation</p>
+                            <p><strong>Rules Applied:</strong> 15 rules</p>
+                            <p><strong>Result:</strong> 2 warnings, 0 errors</p>
+                            <p><strong>Processing Time:</strong> 1.2 seconds</p>
+                            <p><strong>Key Validations:</strong></p>
+                            <ul>
+                                <li>Vendor exists in master data ✓</li>
+                                <li>Amount within tolerance ✓</li>
+                                <li>Date validation ✓</li>
+                                <li>PO reference missing ⚠️</li>
+                            </ul>
+                        `
+                    },
+                    exception: {
+                        title: 'Exception Handling Details',
+                        content: `
+                            <p><strong>Exception:</strong> Missing PO Reference</p>
+                            <p><strong>Type:</strong> Data validation exception</p>
+                            <p><strong>AI Analysis:</strong> Pattern matching with historical data</p>
+                            <p><strong>Confidence:</strong> 78%</p>
+                            <p><strong>Recommendation:</strong> Auto-link to PO 4500012345</p>
+                            <p><strong>Business Rule:</strong> If vendor has active PO and amount matches, auto-link</p>
+                            <p><strong>Status:</strong> Processing</p>
+                        `
+                    },
+                    decision: {
+                        title: 'Decision Making Details',
+                        content: `
+                            <p><strong>Current Status:</strong> Awaiting HITL review</p>
+                            <p><strong>Queue Position:</strong> 3rd in queue</p>
+                            <p><strong>Estimated Wait:</strong> 2.5 seconds</p>
+                            <p><strong>SLA Status:</strong> Within acceptable range</p>
+                            <p><strong>Confidence Threshold:</strong> 75%</p>
+                            <p><strong>Current Confidence:</strong> 78%</p>
+                            <p><strong>Next Action:</strong> Human review required</p>
+                        `
+                    },
+                    integration: {
+                        title: 'Integration Details',
+                        content: `
+                            <p><strong>Target System:</strong> SAP S/4HANA</p>
+                            <p><strong>Connection Status:</strong> Active</p>
+                            <p><strong>Response Time:</strong> 0.3 seconds</p>
+                            <p><strong>Success Rate:</strong> 99.2%</p>
+                            <p><strong>Last Sync:</strong> 2 minutes ago</p>
+                            <p><strong>Next Action:</strong> Ready to post invoice</p>
+                            <p><strong>Rollback Available:</strong> Yes</p>
+                        `
+                    }
+                };
+                
+                const detail = details[step];
+                if (detail) {
+                    alert(`${detail.title}\n\n${detail.content.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ')}`);
+                }
+            }
+            
+            startRealTimeUpdates() {
+                // Simulate real-time updates every 30 seconds
+                setInterval(() => {
+                    // Add a new event
+                    const now = new Date();
+                    const agent = this.agents[Math.floor(Math.random() * this.agents.length)];
+                    
+                    const newEvent = {
+                        id: `event-${Date.now()}`,
+                        time: now,
+                        agent: agent,
+                        action: this.generateAction(),
+                        status: this.generateStatus(),
+                        details: this.generateDetails()
+                    };
+                    
+                    this.timelineEvents.push(newEvent);
+                    
+                    // Keep only last 20 events
+                    if (this.timelineEvents.length > 20) {
+                        this.timelineEvents = this.timelineEvents.slice(-20);
+                    }
+                    
+                    this.renderTimeline();
+                }, 30000);
+            }
+        }
+        
+        // Initialize Agent Activity Monitor
+        document.addEventListener('DOMContentLoaded', function() {
+            new AgentActivityMonitor();
+        });
+    </script>
+</body>
+</html>

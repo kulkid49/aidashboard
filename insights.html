@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exception Insights - AI Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Global Navigation -->
+    <nav class="nav-sidebar" role="navigation" aria-label="Main navigation">
+        <div class="nav-header">
+            <div class="nav-logo">
+                <i class="nav-icon">🤖</i>
+                <span>AI Portal</span>
+            </div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">
+                    <i class="nav-icon">📊</i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="workbench.html" class="nav-link">
+                    <i class="nav-icon">📋</i>
+                    <span>Invoice Workbench</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a href="insights.html" class="nav-link" aria-current="page">
+                    <i class="nav-icon">🔍</i>
+                    <span>Exception Insights</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="hitl.html" class="nav-link">
+                    <i class="nav-icon">👤</i>
+                    <span>HITL Queue</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="activity.html" class="nav-link">
+                    <i class="nav-icon">⚡</i>
+                    <span>Agent Activity</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="audit.html" class="nav-link">
+                    <i class="nav-icon">📋</i>
+                    <span>Audit & Compliance</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="config.html" class="nav-link">
+                    <i class="nav-icon">⚙️</i>
+                    <span>Configuration</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Top Header Bar -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <h1 class="page-title">Exception Insights</h1>
+            </div>
+            
+            <div class="header-right">
+                <!-- Company Selector -->
+                <div class="header-control">
+                    <label for="companySelect" class="visually-hidden">Company</label>
+                    <select id="companySelect" class="form-select">
+                        <option value="company-a">Company A</option>
+                        <option value="company-b">Company B</option>
+                        <option value="company-c">Company C</option>
+                    </select>
+                </div>
+                
+                <!-- Date Range -->
+                <div class="header-control">
+                    <label for="startDate" class="visually-hidden">Start Date</label>
+                    <input type="date" id="startDate" class="form-input" value="2024-01-01">
+                </div>
+                <div class="header-control">
+                    <label for="endDate" class="visually-hidden">End Date</label>
+                    <input type="date" id="endDate" class="form-input" value="2024-12-31">
+                </div>
+                
+                <!-- User Profile -->
+                <div class="header-control user-profile">
+                    <div class="user-avatar" id="userAvatar" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                        <i class="user-icon">👤</i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-info">
+                            <strong>AP Processor</strong>
+                            <small>Logged in as Processor</small>
+                        </div>
+                        <div class="user-personas">
+                            <button class="persona-option" data-persona="processor">AP Processor</button>
+                            <button class="persona-option" data-persona="manager">AP Manager</button>
+                            <button class="persona-option" data-persona="admin">System Admin</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Exception Insights Content -->
+        <div class="content-area">
+            <!-- Filters and Search -->
+            <section class="filters-section">
+                <div class="filters-row">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" class="form-input" placeholder="Search exceptions..." aria-label="Search exceptions">
+                        <button class="search-btn" id="searchBtn">🔍</button>
+                    </div>
+                    
+                    <div class="filter-controls">
+                        <select id="exceptionTypeFilter" class="form-select">
+                            <option value="">All Types</option>
+                            <option value="missing-po">Missing PO</option>
+                            <option value="price-difference">Price Difference</option>
+                            <option value="quantity-mismatch">Quantity Mismatch</option>
+                            <option value="vendor-issues">Vendor Issues</option>
+                        </select>
+                        
+                        <select id="outcomeFilter" class="form-select">
+                            <option value="">All Outcomes</option>
+                            <option value="auto-resolved">Auto-Resolved</option>
+                            <option value="manual-review">Manual Review</option>
+                            <option value="escalated">Escalated</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exception List Table -->
+            <section class="exception-list-section">
+                <div class="table-container">
+                    <table class="data-table" id="exceptionTable">
+                        <thead>
+                            <tr>
+                                <th class="sortable" data-sort="invoiceId">
+                                    Invoice ID
+                                    <span class="sort-indicator">↕️</span>
+                                </th>
+                                <th class="sortable" data-sort="exceptionType">
+                                    Exception Type
+                                    <span class="sort-indicator">↕️</span>
+                                </th>
+                                <th class="sortable" data-sort="rootCause">
+                                    Root Cause
+                                    <span class="sort-indicator">↕️</span>
+                                </th>
+                                <th class="sortable" data-sort="aiAction">
+                                    AI Action
+                                    <span class="sort-indicator">↕️</span>
+                                </th>
+                                <th class="sortable" data-sort="outcome">
+                                    Outcome
+                                    <span class="sort-indicator">↕️</span>
+                                </th>
+                                <th class="sortable" data-sort="confidence">
+                                    Confidence
+                                    <span class="sort-indicator">↕️</span>
+                                </th>
+                                <th class="sortable" data-sort="timestamp">
+                                    Timestamp
+                                    <span class="sort-indicator">↕️</span>
+                                </th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="exceptionTableBody">
+                            <!-- Table rows will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-footer">
+                    <div class="table-info">
+                        Showing <span id="showingCount">10</span> of <span id="totalCount">47</span> exceptions
+                    </div>
+                    <div class="table-pagination">
+                        <button class="pagination-btn" id="prevPage" disabled>Previous</button>
+                        <span class="page-info">Page <span id="currentPage">1</span> of <span id="totalPages">5</span></span>
+                        <button class="pagination-btn" id="nextPage">Next</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Learning Indicators -->
+            <section class="learning-section">
+                <div class="section-header">
+                    <h2>AI Learning Indicators</h2>
+                </div>
+                
+                <div class="learning-grid">
+                    <div class="learning-card">
+                        <div class="learning-header">
+                            <h3>Confidence Improvement</h3>
+                            <div class="learning-trend positive">↗ +12%</div>
+                        </div>
+                        <div class="chart-content">
+                            <canvas id="confidenceChart" width="300" height="200"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="learning-card">
+                        <div class="learning-header">
+                            <h3>Pattern Recognition</h3>
+                            <div class="learning-trend positive">↗ +8%</div>
+                        </div>
+                        <div class="chart-content">
+                            <canvas id="patternChart" width="300" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Exception Detail Drawer -->
+    <div class="detail-drawer" id="detailDrawer">
+        <div class="drawer-header">
+            <h2>Exception Details</h2>
+            <button class="drawer-close" id="drawerClose">✕</button>
+        </div>
+        
+        <div class="drawer-content" id="drawerContent">
+            <!-- Content will be populated dynamically -->
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+    <script>
+        // Exception Insights functionality
+        class ExceptionInsights {
+            constructor() {
+                this.currentPage = 1;
+                this.recordsPerPage = 10;
+                this.sortField = 'timestamp';
+                this.sortDirection = 'desc';
+                this.exceptions = this.generateMockData();
+                this.filteredExceptions = [...this.exceptions];
+                
+                this.initializeEventListeners();
+                this.renderTable();
+                this.drawCharts();
+            }
+            
+            generateMockData() {
+                const exceptionTypes = ['Missing PO', 'Price Difference', 'Quantity Mismatch', 'Vendor Issues', 'Tax Calculation'];
+                const rootCauses = ['Data Entry Error', 'System Integration', 'Vendor Change', 'Policy Update', 'Manual Override'];
+                const aiActions = ['Auto-Corrected', 'Flagged for Review', 'Escalated to HITL', 'Pattern Matching', 'Rule Application'];
+                const outcomes = ['Auto-Resolved', 'Manual Review', 'Escalated', 'Pending', 'Rejected'];
+                
+                return Array.from({ length: 47 }, (_, i) => ({
+                    id: `INV${String(i + 1).padStart(6, '0')}`,
+                    invoiceId: `1234${i + 1}`,
+                    exceptionType: exceptionTypes[Math.floor(Math.random() * exceptionTypes.length)],
+                    rootCause: rootCauses[Math.floor(Math.random() * rootCauses.length)],
+                    aiAction: aiActions[Math.floor(Math.random() * aiActions.length)],
+                    outcome: outcomes[Math.floor(Math.random() * outcomes.length)],
+                    confidence: Math.floor(Math.random() * 40) + 60,
+                    timestamp: new Date(2024, 0, Math.floor(Math.random() * 30) + 1).toISOString(),
+                    details: {
+                        nlpExplanation: 'AI detected pattern matching with historical data and applied business rules.',
+                        businessRule: 'If vendor has active PO and invoice amount within tolerance, auto-link and resolve.',
+                        sapImpact: 'Invoice linked to PO 4500012345, ready for payment processing.',
+                        learningTag: 'Pattern Recognition'
+                    }
+                }));
+            }
+            
+            initializeEventListeners() {
+                // Search functionality
+                const searchInput = document.getElementById('searchInput');
+                const searchBtn = document.getElementById('searchBtn');
+                
+                if (searchInput) {
+                    searchInput.addEventListener('input', () => this.handleSearch());
+                }
+                
+                if (searchBtn) {
+                    searchBtn.addEventListener('click', () => this.handleSearch());
+                }
+                
+                // Filter functionality
+                const exceptionTypeFilter = document.getElementById('exceptionTypeFilter');
+                const outcomeFilter = document.getElementById('outcomeFilter');
+                
+                if (exceptionTypeFilter) {
+                    exceptionTypeFilter.addEventListener('change', () => this.applyFilters());
+                }
+                
+                if (outcomeFilter) {
+                    outcomeFilter.addEventListener('change', () => this.applyFilters());
+                }
+                
+                // Sorting functionality
+                const sortableHeaders = document.querySelectorAll('.sortable');
+                sortableHeaders.forEach(header => {
+                    header.addEventListener('click', () => this.handleSort(header.dataset.sort));
+                });
+                
+                // Pagination
+                const prevPageBtn = document.getElementById('prevPage');
+                const nextPageBtn = document.getElementById('nextPage');
+                
+                if (prevPageBtn) {
+                    prevPageBtn.addEventListener('click', () => this.changePage(-1));
+                }
+                
+                if (nextPageBtn) {
+                    nextPageBtn.addEventListener('click', () => this.changePage(1));
+                }
+                
+                // Drawer functionality
+                const drawerClose = document.getElementById('drawerClose');
+                if (drawerClose) {
+                    drawerClose.addEventListener('click', () => this.closeDrawer());
+                }
+                
+                // Close drawer when clicking outside
+                document.addEventListener('click', (e) => {
+                    const drawer = document.getElementById('detailDrawer');
+                    if (drawer && drawer.classList.contains('active') && !drawer.contains(e.target)) {
+                        this.closeDrawer();
+                    }
+                });
+            }
+            
+            handleSearch() {
+                const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+                this.applyFilters(searchTerm);
+            }
+            
+            applyFilters(searchTerm = '') {
+                const exceptionType = document.getElementById('exceptionTypeFilter').value;
+                const outcome = document.getElementById('outcomeFilter').value;
+                
+                this.filteredExceptions = this.exceptions.filter(exception => {
+                    const matchesSearch = !searchTerm || 
+                        exception.invoiceId.toLowerCase().includes(searchTerm) ||
+                        exception.exceptionType.toLowerCase().includes(searchTerm) ||
+                        exception.rootCause.toLowerCase().includes(searchTerm);
+                    
+                    const matchesType = !exceptionType || exception.exceptionType.toLowerCase().replace(' ', '-') === exceptionType;
+                    const matchesOutcome = !outcome || exception.outcome.toLowerCase().replace(' ', '-') === outcome;
+                    
+                    return matchesSearch && matchesType && matchesOutcome;
+                });
+                
+                this.currentPage = 1;
+                this.renderTable();
+            }
+            
+            handleSort(field) {
+                if (this.sortField === field) {
+                    this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+                } else {
+                    this.sortField = field;
+                    this.sortDirection = 'asc';
+                }
+                
+                this.renderTable();
+            }
+            
+            changePage(direction) {
+                const totalPages = Math.ceil(this.filteredExceptions.length / this.recordsPerPage);
+                const newPage = this.currentPage + direction;
+                
+                if (newPage >= 1 && newPage <= totalPages) {
+                    this.currentPage = newPage;
+                    this.renderTable();
+                }
+            }
+            
+            renderTable() {
+                // Sort exceptions
+                const sortedExceptions = [...this.filteredExceptions].sort((a, b) => {
+                    let aValue = a[this.sortField];
+                    let bValue = b[this.sortField];
+                    
+                    if (this.sortField === 'timestamp') {
+                        aValue = new Date(aValue).getTime();
+                        bValue = new Date(bValue).getTime();
+                    }
+                    
+                    if (this.sortDirection === 'asc') {
+                        return aValue > bValue ? 1 : -1;
+                    } else {
+                        return aValue < bValue ? 1 : -1;
+                    }
+                });
+                
+                // Paginate
+                const startIndex = (this.currentPage - 1) * this.recordsPerPage;
+                const endIndex = startIndex + this.recordsPerPage;
+                const paginatedExceptions = sortedExceptions.slice(startIndex, endIndex);
+                
+                // Render table rows
+                const tbody = document.getElementById('exceptionTableBody');
+                tbody.innerHTML = '';
+                
+                paginatedExceptions.forEach(exception => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><span class="invoice-id">${exception.invoiceId}</span></td>
+                        <td><span class="exception-type ${exception.exceptionType.toLowerCase().replace(' ', '-')}">${exception.exceptionType}</span></td>
+                        <td>${exception.rootCause}</td>
+                        <td><span class="ai-action">${exception.aiAction}</span></td>
+                        <td><span class="outcome-badge ${exception.outcome.toLowerCase().replace(' ', '-')}">${exception.outcome}</span></td>
+                        <td><span class="confidence-score ${window.AIPortal.getConfidenceColor(exception.confidence)}">${exception.confidence}%</span></td>
+                        <td><span class="timestamp">${window.AIPortal.formatDate(exception.timestamp)}</span></td>
+                        <td>
+                            <button class="btn btn-link view-details" data-id="${exception.id}">View Details</button>
+                        </td>
+                    `;
+                    
+                    tbody.appendChild(row);
+                });
+                
+                // Add event listeners to view details buttons
+                document.querySelectorAll('.view-details').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const exceptionId = e.target.dataset.id;
+                        const exception = this.exceptions.find(ex => ex.id === exceptionId);
+                        if (exception) {
+                            this.showExceptionDetails(exception);
+                        }
+                    });
+                });
+                
+                // Update pagination controls
+                this.updatePaginationControls(sortedExceptions.length);
+                
+                // Update sort indicators
+                this.updateSortIndicators();
+            }
+            
+            updatePaginationControls(totalRecords) {
+                const totalPages = Math.ceil(totalRecords / this.recordsPerPage);
+                const prevBtn = document.getElementById('prevPage');
+                const nextBtn = document.getElementById('nextPage');
+                const currentPageSpan = document.getElementById('currentPage');
+                const totalPagesSpan = document.getElementById('totalPages');
+                const showingCount = document.getElementById('showingCount');
+                const totalCount = document.getElementById('totalCount');
+                
+                if (prevBtn) prevBtn.disabled = this.currentPage === 1;
+                if (nextBtn) nextBtn.disabled = this.currentPage === totalPages;
+                if (currentPageSpan) currentPageSpan.textContent = this.currentPage;
+                if (totalPagesSpan) totalPagesSpan.textContent = totalPages;
+                if (showingCount) showingCount.textContent = Math.min(this.recordsPerPage, totalRecords - (this.currentPage - 1) * this.recordsPerPage);
+                if (totalCount) totalCount.textContent = totalRecords;
+            }
+            
+            updateSortIndicators() {
+                document.querySelectorAll('.sortable').forEach(header => {
+                    const indicator = header.querySelector('.sort-indicator');
+                    if (header.dataset.sort === this.sortField) {
+                        indicator.textContent = this.sortDirection === 'asc' ? '↑' : '↓';
+                    } else {
+                        indicator.textContent = '↕️';
+                    }
+                });
+            }
+            
+            showExceptionDetails(exception) {
+                const drawer = document.getElementById('detailDrawer');
+                const content = document.getElementById('drawerContent');
+                
+                content.innerHTML = `
+                    <div class="exception-detail-header">
+                        <h3>Exception #${exception.invoiceId}</h3>
+                        <span class="exception-type-badge ${exception.exceptionType.toLowerCase().replace(' ', '-')}">${exception.exceptionType}</span>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4>NLP-Based Explanation</h4>
+                        <p>${exception.details.nlpExplanation}</p>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4>Business Rule Applied</h4>
+                        <p>${exception.details.businessRule}</p>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4>SAP Impact</h4>
+                        <p>${exception.details.sapImpact}</p>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4>Decision Metrics</h4>
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <span class="metric-label">Confidence Score:</span>
+                                <span class="metric-value ${window.AIPortal.getConfidenceColor(exception.confidence)}">${exception.confidence}%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">AI Action:</span>
+                                <span class="metric-value">${exception.aiAction}</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Outcome:</span>
+                                <span class="metric-value">${exception.outcome}</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Processing Time:</span>
+                                <span class="metric-value">2.3s</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4>Learning Tag</h4>
+                        <span class="learning-tag">${exception.details.learningTag}</span>
+                    </div>
+                `;
+                
+                drawer.classList.add('active');
+            }
+            
+            closeDrawer() {
+                const drawer = document.getElementById('detailDrawer');
+                if (drawer) {
+                    drawer.classList.remove('active');
+                }
+            }
+            
+            drawCharts() {
+                this.drawConfidenceChart();
+                this.drawPatternChart();
+            }
+            
+            drawConfidenceChart() {
+                const canvas = document.getElementById('confidenceChart');
+                if (!canvas) return;
+                
+                const ctx = canvas.getContext('2d');
+                const padding = 30;
+                const chartWidth = canvas.width - 2 * padding;
+                const chartHeight = canvas.height - 2 * padding;
+                
+                // Mock data for confidence improvement
+                const weeks = ['W1', 'W2', 'W3', 'W4', 'W5', 'W6'];
+                const confidenceData = [72, 75, 78, 80, 83, 88];
+                
+                // Clear canvas
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Draw line chart
+                ctx.strokeStyle = '#107c10';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                
+                confidenceData.forEach((value, index) => {
+                    const x = padding + (chartWidth / (weeks.length - 1)) * index;
+                    const y = canvas.height - padding - ((value - 70) / 20) * chartHeight;
+                    
+                    if (index === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                });
+                
+                ctx.stroke();
+                
+                // Draw labels
+                ctx.fillStyle = '#605e5c';
+                ctx.font = '10px Inter';
+                ctx.textAlign = 'center';
+                weeks.forEach((week, index) => {
+                    const x = padding + (chartWidth / (weeks.length - 1)) * index;
+                    ctx.fillText(week, x, canvas.height - padding + 15);
+                });
+            }
+            
+            drawPatternChart() {
+                const canvas = document.getElementById('patternChart');
+                if (!canvas) return;
+                
+                const ctx = canvas.getContext('2d');
+                const padding = 30;
+                const chartWidth = canvas.width - 2 * padding;
+                const chartHeight = canvas.height - 2 * padding;
+                
+                // Mock data for pattern recognition
+                const patterns = ['Missing PO', 'Price Diff', 'Qty Mismatch', 'Vendor', 'Other'];
+                const patternData = [25, 30, 20, 15, 10];
+                
+                // Clear canvas
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Draw bar chart
+                const barWidth = chartWidth / patterns.length;
+                const maxValue = Math.max(...patternData);
+                
+                patternData.forEach((value, index) => {
+                    const x = padding + barWidth * index + barWidth * 0.1;
+                    const barHeight = (value / maxValue) * chartHeight;
+                    const y = canvas.height - padding - barHeight;
+                    const width = barWidth * 0.8;
+                    
+                    ctx.fillStyle = '#0070F2';
+                    ctx.fillRect(x, y, width, barHeight);
+                    
+                    // Draw value on top
+                    ctx.fillStyle = '#323130';
+                    ctx.font = '10px Inter';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(value + '%', x + width / 2, y - 5);
+                    
+                    // Draw label
+                    ctx.fillText(patterns[index], x + width / 2, canvas.height - padding + 15);
+                });
+            }
+        }
+        
+        // Initialize the insights page
+        document.addEventListener('DOMContentLoaded', function() {
+            new ExceptionInsights();
+        });
+    </script>
+</body>
+</html>

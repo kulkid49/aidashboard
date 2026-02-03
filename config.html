@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration - AI Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Global Navigation -->
+    <nav class="nav-sidebar" role="navigation" aria-label="Main navigation">
+        <div class="nav-header">
+            <div class="nav-logo">
+                <i class="nav-icon">🤖</i>
+                <span>AI Portal</span>
+            </div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">
+                    <i class="nav-icon">📊</i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="workbench.html" class="nav-link">
+                    <i class="nav-icon">📋</i>
+                    <span>Invoice Workbench</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="insights.html" class="nav-link">
+                    <i class="nav-icon">🔍</i>
+                    <span>Exception Insights</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="hitl.html" class="nav-link">
+                    <i class="nav-icon">👤</i>
+                    <span>HITL Queue</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="activity.html" class="nav-link">
+                    <i class="nav-icon">⚡</i>
+                    <span>Agent Activity</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="audit.html" class="nav-link">
+                    <i class="nav-icon">📋</i>
+                    <span>Audit & Compliance</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a href="config.html" class="nav-link" aria-current="page">
+                    <i class="nav-icon">⚙️</i>
+                    <span>Configuration</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Top Header Bar -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <h1 class="page-title">Configuration</h1>
+            </div>
+            
+            <div class="header-right">
+                <!-- Company Selector -->
+                <div class="header-control">
+                    <label for="companySelect" class="visually-hidden">Company</label>
+                    <select id="companySelect" class="form-select">
+                        <option value="company-a">Company A</option>
+                        <option value="company-b">Company B</option>
+                        <option value="company-c">Company C</option>
+                    </select>
+                </div>
+                
+                <!-- Date Range -->
+                <div class="header-control">
+                    <label for="startDate" class="visually-hidden">Start Date</label>
+                    <input type="date" id="startDate" class="form-input" value="2024-01-01">
+                </div>
+                <div class="header-control">
+                    <label for="endDate" class="visually-hidden">End Date</label>
+                    <input type="date" id="endDate" class="form-input" value="2024-12-31">
+                </div>
+                
+                <!-- User Profile -->
+                <div class="header-control user-profile">
+                    <div class="user-avatar" id="userAvatar" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                        <i class="user-icon">👤</i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-info">
+                            <strong>System Admin</strong>
+                            <small>Logged in as Admin</small>
+                        </div>
+                        <div class="user-personas">
+                            <button class="persona-option" data-persona="processor">AP Processor</button>
+                            <button class="persona-option" data-persona="manager">AP Manager</button>
+                            <button class="persona-option" data-persona="admin">System Admin</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Configuration Content -->
+        <div class="content-area">
+            <!-- Configuration Notice -->
+            <section class="config-notice-section">
+                <div class="notice-banner">
+                    <div class="notice-icon">⚠️</div>
+                    <div class="notice-content">
+                        <h3>Read-Only Configuration</h3>
+                        <p>Configuration changes are managed by the system administrator. Contact your IT team for any configuration updates.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tolerance Thresholds -->
+            <section class="config-section">
+                <div class="section-header">
+                    <h2>Tolerance Thresholds</h2>
+                </div>
+                
+                <div class="config-grid">
+                    <div class="config-card">
+                        <div class="config-header">
+                            <h3>Price Tolerance</h3>
+                            <div class="config-status active">Active</div>
+                        </div>
+                        <div class="config-value">
+                            <span class="value-number">5</span>
+                            <span class="value-unit">%</span>
+                        </div>
+                        <div class="config-description">
+                            Maximum allowed variance between invoice price and PO price
+                        </div>
+                    </div>
+                    
+                    <div class="config-card">
+                        <div class="config-header">
+                            <h3>Quantity Tolerance</h3>
+                            <div class="config-status active">Active</div>
+                        </div>
+                        <div class="config-value">
+                            <span class="value-number">10</span>
+                            <span class="value-unit">%</span>
+                        </div>
+                        <div class="config-description">
+                            Maximum allowed variance between invoice quantity and PO quantity
+                        </div>
+                    </div>
+                    
+                    <div class="config-card">
+                        <div class="config-header">
+                            <h3>Days Tolerance</h3>
+                            <div class="config-status active">Active</div>
+                        </div>
+                        <div class="config-value">
+                            <span class="value-number">7</span>
+                            <span class="value-unit">days</span>
+                        </div>
+                        <div class="config-description">
+                            Maximum allowed days between invoice date and receipt date
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Configuration -->
+            <section class="config-section">
+                <div class="section-header">
+                    <h2>AI Configuration</h2>
+                </div>
+                
+                <div class="config-grid">
+                    <div class="config-card">
+                        <div class="config-header">
+                            <h3>Confidence Cut-off</h3>
+                            <div class="config-status active">Active</div>
+                        </div>
+                        <div class="config-value">
+                            <span class="value-number">75</span>
+                            <span class="value-unit">%</span>
+                        </div>
+                        <div class="config-description">
+                            Minimum confidence score for auto-resolution
+                        </div>
+                    </div>
+                    
+                    <div class="config-card">
+                        <div class="config-header">
+                            <h3>Model Version</h3>
+                            <div class="config-status active">Active</div>
+                        </div>
+                        <div class="config-value">
+                            <span class="value-text">v2.1.4</span>
+                        </div>
+                        <div class="config-description">
+                            Current AI model version in production
+                        </div>
+                    </div>
+                    
+                    <div class="config-card">
+                        <div class="config-header">
+                            <h3>Training Data</h3>
+                            <div class="config-status active">Active</div>
+                        </div>
+                        <div class="config-value">
+                            <span class="value-number">12,847</span>
+                            <span class="value-unit">records</span>
+                        </div>
+                        <div class="config-description">
+                            Number of records used for model training
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exception Types -->
+            <section class="config-section">
+                <div class="section-header">
+                    <h2>Exception Types</h2>
+                </div>
+                
+                <div class="exception-types-grid">
+                    <div class="exception-type-card">
+                        <div class="exception-header">
+                            <h3>Missing PO</h3>
+                            <div class="exception-badge high">High</div>
+                        </div>
+                        <div class="exception-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Auto-Resolution:</span>
+                                <span class="stat-value enabled">Enabled</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Success Rate:</span>
+                                <span class="stat-value">89%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Avg Resolution:</span>
+                                <span class="stat-value">2.1s</span>
+                            </div>
+                        </div>
+                        <div class="exception-description">
+                            Handles invoices without purchase order references
+                        </div>
+                    </div>
+                    
+                    <div class="exception-type-card">
+                        <div class="exception-header">
+                            <h3>Price Difference</h3>
+                            <div class="exception-badge medium">Medium</div>
+                        </div>
+                        <div class="exception-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Auto-Resolution:</span>
+                                <span class="stat-value enabled">Enabled</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Success Rate:</span>
+                                <span class="stat-value">76%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Avg Resolution:</span>
+                                <span class="stat-value">3.4s</span>
+                            </div>
+                        </div>
+                        <div class="exception-description">
+                            Handles price variances within tolerance limits
+                        </div>
+                    </div>
+                    
+                    <div class="exception-type-card">
+                        <div class="exception-header">
+                            <h3>Quantity Mismatch</h3>
+                            <div class="exception-badge low">Low</div>
+                        </div>
+                        <div class="exception-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Auto-Resolution:</span>
+                                <span class="stat-value disabled">Disabled</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Success Rate:</span>
+                                <span class="stat-value">0%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Avg Resolution:</span>
+                                <span class="stat-value">N/A</span>
+                            </div>
+                        </div>
+                        <div class="exception-description">
+                            Requires manual review for quantity discrepancies
+                        </div>
+                    </div>
+                    
+                    <div class="exception-type-card">
+                        <div class="exception-header">
+                            <h3>Vendor Issues</h3>
+                            <div class="exception-badge high">High</div>
+                        </div>
+                        <div class="exception-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Auto-Resolution:</span>
+                                <span class="stat-value enabled">Enabled</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Success Rate:</span>
+                                <span class="stat-value">82%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Avg Resolution:</span>
+                                <span class="stat-value">1.8s</span>
+                            </div>
+                        </div>
+                        <div class="exception-description">
+                            Handles vendor-related exceptions and master data issues
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Escalation Rules -->
+            <section class="config-section">
+                <div class="section-header">
+                    <h2>Escalation Rules</h2>
+                </div>
+                
+                <div class="escalation-rules">
+                    <div class="rule-item">
+                        <div class="rule-condition">
+                            <span class="rule-label">If confidence &lt;</span>
+                            <span class="rule-value">75%</span>
+                        </div>
+                        <div class="rule-action">
+                            <span class="rule-text">Escalate to HITL queue</span>
+                        </div>
+                        <div class="rule-status active">
+                            <span class="status-indicator"></span>
+                            Active
+                        </div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-condition">
+                            <span class="rule-label">If SLA &lt;</span>
+                            <span class="rule-value">2 hours</span>
+                        </div>
+                        <div class="rule-action">
+                            <span class="rule-text">Send high priority alert</span>
+                        </div>
+                        <div class="rule-status active">
+                            <span class="status-indicator"></span>
+                            Active
+                        </div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-condition">
+                            <span class="rule-label">If amount &gt;</span>
+                            <span class="rule-value">$10,000</span>
+                        </div>
+                        <div class="rule-action">
+                            <span class="rule-text">Require manager approval</span>
+                        </div>
+                        <div class="rule-status active">
+                            <span class="status-indicator"></span>
+                            Active
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- System Information -->
+            <section class="config-section">
+                <div class="section-header">
+                    <h2>System Information</h2>
+                </div>
+                
+                <div class="system-info-grid">
+                    <div class="info-card">
+                        <h3>Environment</h3>
+                        <div class="info-value">Production</div>
+                        <div class="info-detail">System environment</div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Version</h3>
+                        <div class="info-value">v2.1.4</div>
+                        <div class="info-detail">System version</div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Last Updated</h3>
+                        <div class="info-value">2024-01-15</div>
+                        <div class="info-detail">Configuration date</div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Next Update</h3>
+                        <div class="info-value">2024-02-01</div>
+                        <div class="info-detail">Scheduled maintenance</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="scripts.js"></script>
+    <script>
+        // Configuration page functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Configuration page loaded');
+            
+            // Simulate configuration loading
+            const configCards = document.querySelectorAll('.config-card');
+            configCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.3s ease';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 100);
+            });
+            
+            // Add hover effects to exception type cards
+            const exceptionCards = document.querySelectorAll('.exception-type-card');
+            exceptionCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                    this.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.12)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 1px 2px rgba(0, 0, 0, 0.08)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

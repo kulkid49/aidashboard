@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Workbench - AI Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Global Navigation -->
+    <nav class="nav-sidebar" role="navigation" aria-label="Main navigation">
+        <div class="nav-header">
+            <div class="nav-logo">
+                <i class="nav-icon">🤖</i>
+                <span>AI Portal</span>
+            </div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">
+                    <i class="nav-icon">📊</i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a href="workbench.html" class="nav-link" aria-current="page">
+                    <i class="nav-icon">📋</i>
+                    <span>Invoice Workbench</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="insights.html" class="nav-link">
+                    <i class="nav-icon">🔍</i>
+                    <span>Exception Insights</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="hitl.html" class="nav-link">
+                    <i class="nav-icon">👤</i>
+                    <span>HITL Queue</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="activity.html" class="nav-link">
+                    <i class="nav-icon">⚡</i>
+                    <span>Agent Activity</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="audit.html" class="nav-link">
+                    <i class="nav-icon">📋</i>
+                    <span>Audit & Compliance</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="config.html" class="nav-link">
+                    <i class="nav-icon">⚙️</i>
+                    <span>Configuration</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Top Header Bar -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <h1 class="page-title">Invoice Workbench</h1>
+            </div>
+            
+            <div class="header-right">
+                <!-- Company Selector -->
+                <div class="header-control">
+                    <label for="companySelect" class="visually-hidden">Company</label>
+                    <select id="companySelect" class="form-select">
+                        <option value="company-a">Company A</option>
+                        <option value="company-b">Company B</option>
+                        <option value="company-c">Company C</option>
+                    </select>
+                </div>
+                
+                <!-- Date Range -->
+                <div class="header-control">
+                    <label for="startDate" class="visually-hidden">Start Date</label>
+                    <input type="date" id="startDate" class="form-input" value="2024-01-01">
+                </div>
+                <div class="header-control">
+                    <label for="endDate" class="visually-hidden">End Date</label>
+                    <input type="date" id="endDate" class="form-input" value="2024-12-31">
+                </div>
+                
+                <!-- User Profile -->
+                <div class="header-control user-profile">
+                    <div class="user-avatar" id="userAvatar" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                        <i class="user-icon">👤</i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-info">
+                            <strong>AP Processor</strong>
+                            <small>Logged in as Processor</small>
+                        </div>
+                        <div class="user-personas">
+                            <button class="persona-option" data-persona="processor">AP Processor</button>
+                            <button class="persona-option" data-persona="manager">AP Manager</button>
+                            <button class="persona-option" data-persona="admin">System Admin</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Invoice Workbench Content -->
+        <div class="content-area">
+            <!-- Invoice Header Section -->
+            <section class="invoice-header-section">
+                <div class="invoice-header-card">
+                    <div class="invoice-header-grid">
+                        <div class="invoice-field">
+                            <label>Invoice No:</label>
+                            <span class="invoice-value">12345</span>
+                        </div>
+                        <div class="invoice-field">
+                            <label>Vendor:</label>
+                            <span class="invoice-value">ABC Corporation</span>
+                        </div>
+                        <div class="invoice-field">
+                            <label>Amount:</label>
+                            <span class="invoice-value">$1,250.00</span>
+                        </div>
+                        <div class="invoice-field">
+                            <label>Invoice Date:</label>
+                            <span class="invoice-value">2024-01-15</span>
+                        </div>
+                        <div class="invoice-field">
+                            <label>Due Date:</label>
+                            <span class="invoice-value">2024-02-15</span>
+                        </div>
+                        <div class="invoice-field">
+                            <label>Status:</label>
+                            <span class="invoice-status status-pending">Pending Review</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-confidence-section">
+                        <div class="confidence-label">AI Confidence Score</div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: 85%"></div>
+                        </div>
+                        <div class="confidence-text">85%</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exception Summary Banner -->
+            <section class="exception-banner">
+                <div class="exception-banner-content exception-resolved">
+                    <div class="exception-icon">✅</div>
+                    <div class="exception-details">
+                        <h3>Exception Auto-Resolved</h3>
+                        <p>Missing PO exception was automatically resolved by AI agent</p>
+                    </div>
+                    <div class="exception-actions">
+                        <button class="btn btn-secondary" id="viewDetailsBtn">View Details</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SAP Context Snapshot -->
+            <section class="context-section">
+                <div class="section-header">
+                    <h2>SAP Context Snapshot</h2>
+                    <button class="btn btn-link" id="refreshContextBtn">🔄 Refresh</button>
+                </div>
+                
+                <div class="context-grid">
+                    <div class="context-card">
+                        <h3>Purchase Orders</h3>
+                        <div class="context-item">
+                            <span class="context-label">PO Number:</span>
+                            <span class="context-value">4500012345</span>
+                        </div>
+                        <div class="context-item">
+                            <span class="context-label">PO Status:</span>
+                            <span class="context-value status-complete">Complete</span>
+                        </div>
+                        <div class="context-item">
+                            <span class="context-label">PO Amount:</span>
+                            <span class="context-value">$1,250.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="context-card">
+                        <h3>Goods Receipts</h3>
+                        <div class="context-item">
+                            <span class="context-label">GRN Number:</span>
+                            <span class="context-value">5000012345</span>
+                        </div>
+                        <div class="context-item">
+                            <span class="context-label">GR Status:</span>
+                            <span class="context-value status-complete">Complete</span>
+                        </div>
+                        <div class="context-item">
+                            <span class="context-label">GR Date:</span>
+                            <span class="context-value">2024-01-10</span>
+                        </div>
+                    </div>
+                    
+                    <div class="context-card">
+                        <h3>Tolerance Thresholds</h3>
+                        <div class="context-item">
+                            <span class="context-label">Price Tolerance:</span>
+                            <span class="context-value">5%</span>
+                        </div>
+                        <div class="context-item">
+                            <span class="context-label">Quantity Tolerance:</span>
+                            <span class="context-value">10%</span>
+                        </div>
+                        <div class="context-item">
+                            <span class="context-label">Days Tolerance:</span>
+                            <span class="context-value">7 days</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Before vs After Comparison -->
+            <section class="comparison-section">
+                <div class="section-header">
+                    <h2>Before vs After Comparison</h2>
+                    <div class="comparison-badge ai-corrected">AI Corrected</div>
+                </div>
+                
+                <div class="comparison-table">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Attribute</th>
+                                <th>Original</th>
+                                <th>AI-Corrected</th>
+                                <th>AI Reasoning</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>PO Lines</td>
+                                <td class="value-original">Partial</td>
+                                <td class="value-corrected">Complete</td>
+                                <td class="ai-reasoning">
+                                    <span class="reasoning-text">Matched all line items with PO reference</span>
+                                    <button class="info-btn" data-tooltip="AI matched invoice lines with PO lines using fuzzy matching algorithm">ℹ️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Vendor Code</td>
+                                <td class="value-original">ABC123</td>
+                                <td class="value-corrected">ABC123</td>
+                                <td class="ai-reasoning">
+                                    <span class="reasoning-text">No change required</span>
+                                    <button class="info-btn" data-tooltip="Vendor code was already correct">ℹ️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Invoice Amount</td>
+                                <td class="value-original">$1,200.00</td>
+                                <td class="value-corrected">$1,250.00</td>
+                                <td class="ai-reasoning">
+                                    <span class="reasoning-text">Added missing tax amount</span>
+                                    <button class="info-btn" data-tooltip="AI detected missing tax calculation and applied correct rate">ℹ️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Payment Terms</td>
+                                <td class="value-original">Net 30</td>
+                                <td class="value-corrected">Net 30</td>
+                                <td class="ai-reasoning">
+                                    <span class="reasoning-text">Confirmed existing terms</span>
+                                    <button class="info-btn" data-tooltip="Payment terms matched vendor master data">ℹ️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>GL Account</td>
+                                <td class="value-original">Unknown</td>
+                                <td class="value-corrected">600000</td>
+                                <td class="ai-reasoning">
+                                    <span class="reasoning-text">Derived from item category</span>
+                                    <button class="info-btn" data-tooltip="AI determined GL account based on item category mapping">ℹ️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- AI Decision Explanation -->
+            <section class="explanation-section">
+                <div class="section-header">
+                    <h2>AI Decision Explanation</h2>
+                    <button class="btn btn-link toggle-explanation" id="toggleExplanation">Show Details</button>
+                </div>
+                
+                <div class="explanation-content" id="explanationContent" style="display: none;">
+                    <div class="explanation-steps">
+                        <div class="explanation-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Exception Detection</h4>
+                                <p>AI detected a missing PO reference exception during invoice validation process.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="explanation-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Pattern Analysis</h4>
+                                <p>Analyzed historical patterns and found similar invoices from same vendor with PO 4500012345.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="explanation-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Business Rule Application</h4>
+                                <p>Applied business rule: "If vendor has active PO within tolerance, auto-link invoice."</p>
+                            </div>
+                        </div>
+                        
+                        <div class="explanation-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Confidence Calculation</h4>
+                                <p>Calculated 85% confidence based on vendor history, match, and timing correlation.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="explanation-metadata">
+                        <div class="metadata-item">
+                            <span class="metadata-label">Processing Time:</span>
+                            <span class="metadata-value">2.3 seconds</span>
+                        </div>
+                        <div class="metadata-item">
+                            <span class="metadata-label">Model Version:</span>
+                            <span class="metadata-value">v2.1.4</span>
+                        </div>
+                        <div class="metadata-item">
+                            <span class="metadata-label">Last Updated:</span>
+                            <span class="metadata-value">2024-01-15 14:30:00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="scripts.js"></script>
+    <script>
+        // Workbench-specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle explanation details
+            const toggleBtn = document.getElementById('toggleExplanation');
+            const explanationContent = document.getElementById('explanationContent');
+            
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', function() {
+                    const isVisible = explanationContent.style.display !== 'none';
+                    explanationContent.style.display = isVisible ? 'none' : 'block';
+                    this.textContent = isVisible ? 'Show Details' : 'Hide Details';
+                });
+            }
+            
+            // Refresh context button
+            const refreshBtn = document.getElementById('refreshContextBtn');
+            if (refreshBtn) {
+                refreshBtn.addEventListener('click', function() {
+                    this.textContent = '🔄 Refreshing...';
+                    setTimeout(() => {
+                        this.textContent = '🔄 Refresh';
+                        alert('Context data refreshed successfully');
+                    }, 1000);
+                });
+            }
+            
+            // View details button
+            const viewDetailsBtn = document.getElementById('viewDetailsBtn');
+            if (viewDetailsBtn) {
+                viewDetailsBtn.addEventListener('click', function() {
+                    alert('Opening detailed exception analysis...');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
